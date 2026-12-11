@@ -1,11 +1,9 @@
 import os
-
+from pathlib import Path
 from django.templatetags.static import static
 from django.utils.translation import gettext_lazy as _
-
+from django.urls import reverse_lazy  # <-- ДОБАВИЛИ ИМПОРТ
 from dotenv import load_dotenv
-
-from pathlib import Path
 
 # Читаем переменные окружения из .env (в корне проекта).
 load_dotenv()
@@ -108,6 +106,7 @@ STATICFILES_DIRS = [
 ]
 
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+
 # --- Статика через WhiteNoise ---
 STORAGES = {
     "default": {
@@ -155,8 +154,83 @@ UNFOLD = {
     
     # Скругление углов
     "BORDER_RADIUS": "8px",
+    
     # Dashboard
     "DASHBOARD_CALLBACK": "crm.views.dashboard_callback",
+
+    # НАСТРОЙКА БОКОВОГО МЕНЮ
+    "SIDEBAR": {
+        "show_search": True,  # Оставляем поиск
+        "show_all_applications": False,  # Отключаем автоматическое меню, используем наше
+        "navigation": [
+            {
+                "title": _("CRM"),
+                "separator": True,
+                "items": [
+                    {
+                        "title": _("Автомобили"),
+                        "icon": "directions_car",
+                        "link": reverse_lazy("admin:crm_car_changelist"),
+                        "link_attrs": {"target": "_blank"},  # <-- ОТКРЫТИЕ В НОВОЙ ВКЛАДКЕ
+                    },
+                    {
+                        "title": _("Заказ-наряды"),
+                        "icon": "assignment",
+                        "link": reverse_lazy("admin:crm_workorder_changelist"),
+                        "link_attrs": {"target": "_blank"},
+                    },
+                    {
+                        "title": _("Клиенты"),
+                        "icon": "people",
+                        "link": reverse_lazy("admin:crm_client_changelist"),
+                        "link_attrs": {"target": "_blank"},
+                    },
+                    {
+                        "title": _("Мастера"),
+                        "icon": "engineering",
+                        "link": reverse_lazy("admin:crm_master_changelist"),
+                        "link_attrs": {"target": "_blank"},
+                    },
+                    {
+                        "title": _("Склад"),
+                        "icon": "inventory_2",
+                        "link": reverse_lazy("admin:crm_warehouseitem_changelist"),
+                        "link_attrs": {"target": "_blank"},
+                    },
+                    {
+                        "title": _("Услуги"),
+                        "icon": "construction",
+                        "link": reverse_lazy("admin:crm_service_changelist"),
+                        "link_attrs": {"target": "_blank"},
+                    },
+                ],
+            },
+            {
+                "title": _("Пользователи и группы"),
+                "separator": True,
+                "items": [
+                    {
+                        "title": _("Пользователи"),
+                        "icon": "person",
+                        "link": reverse_lazy("admin:auth_user_changelist"),
+                        "link_attrs": {"target": "_blank"},
+                    },
+                ],
+            },
+            {
+                "title": _("Сайт"),
+                "separator": True,
+                "items": [
+                    {
+                        "title": _("Заявки"),
+                        "icon": "web",
+                        "link": reverse_lazy("admin:public_booking_changelist"),
+                        "link_attrs": {"target": "_blank"},
+                    },
+                ],
+            },
+        ],
+    },
 }
 
 # --- VK ---
