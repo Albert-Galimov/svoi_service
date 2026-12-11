@@ -39,6 +39,7 @@ MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     "whitenoise.middleware.WhiteNoiseMiddleware",
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -160,7 +161,7 @@ UNFOLD = {
 
     # НАСТРОЙКА БОКОВОГО МЕНЮ
     "SIDEBAR": {
-        "show_search": True,  # Оставляем поиск
+        "show_search": False,  # Оставляем поиск
         "show_all_applications": False,  # Отключаем автоматическое меню, используем наше
         "navigation": [
             {
